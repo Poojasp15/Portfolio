@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pooja Patil — Full Stack Developer</title>
+  <meta name="description" content="Portfolio of Pooja Patil — Full Stack Developer. Projects: Kannada Next Word Prediction, Travel & Tourism Management System, Quiz App." />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+  <style>
+    :root{
+      --bg: #0f1724;
+      --card: rgba(255,255,255,0.04);
+      --glass: rgba(255,255,255,0.03);
+      --accent1: #6ee7b7; /* mint */
+      --accent2: #60a5fa; /* blue */
+      --muted: #9aa6b2;
+      --glass-border: rgba(255,255,255,0.06);
+      --glass-blur: 8px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg, #071126 0%, #081226 60%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+      display:flex;
+      justify-content:center;
+      padding:32px;
+    }
+    .container{
+      width:100%;
+      max-width:1100px;
+    }
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;\      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent1),var(--accent2));
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#03202a;
+      box-shadow:0 6px 20px rgba(59,130,246,0.08), 0 2px 6px rgba(0,0,0,0.5);
+    }
+    .nav{display:flex;gap:14px;align-items:center}
+    .nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px}
+    .nav a:hover{background:rgba(255,255,255,0.02);color:var(--accent2)}
+
+    .hero{
+      display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start;margin-bottom:32px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid var(--glass-border);
+      padding:22px;border-radius:14px;backdrop-filter:blur(var(--glass-blur));
+    }
+    .intro h1{font-size:28px;margin:0 0 6px}
+    .intro p{margin:0;color:var(--muted)}
+    .cta{margin-top:16px;display:flex;gap:12px}
+    .btn{
+      background:linear-gradient(90deg,var(--accent2),var(--accent1));
+      color:#03202a;padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none;
+      box-shadow:0 6px 20px rgba(96,165,250,0.08);
+    }
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:10px 14px;border-radius:10px;text-decoration:none}
+
+    .profile-card{display:flex;flex-direction:column;gap:12px}
+    .avatar{
+      width:100%;height:220px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--muted)
+    }
+    .meta{display:flex;gap:12px;flex-wrap:wrap}
+    .meta a{color:var(--muted);text-decoration:none;font-size:14px}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+    .skills{display:flex;flex-wrap:wrap;gap:8px}
+    .pill{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.03);font-size:13px;color:var(--muted)}
+
+    section{margin-bottom:28px}
+    h2{margin:0 0 12px;font-size:20px}
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .project{padding:16px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,0.025)}
+    .project h3{margin:0 0 8px;font-size:16px}
+    .project p{margin:0 0 10px;color:var(--muted);font-size:14px}
+    .project .tech{display:flex;gap:8px;flex-wrap:wrap}
+
+    footer{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px dashed rgba(255,255,255,0.02);color:var(--muted);font-size:14px}
+
+    /* responsive */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .projects{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:repeat(1,1fr)}
+    }
+
+    /* subtle animations */
+    .card, .project{transition:transform .28s ease, box-shadow .28s ease}
+    .card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(2,6,23,0.6)}
+    .project:hover{transform:translateY(-6px)}
+
+    /* floating accent */
+    .accent-orb{position:fixed;right:-80px;top:-60px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle at 30% 30%, rgba(96,165,250,0.12), rgba(110,231,183,0.06));filter:blur(40px);pointer-events:none}
+
+  </style>
+</head>
+<body>
+  <div class="accent-orb" aria-hidden></div>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">PP</div>
+        <div>
+          <div style="font-weight:700">Pooja Patil</div>
+          <div style="font-size:13px;color:var(--muted)">Full Stack Developer</div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Internship</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card intro">
+          <h1>Hi, I’m Pooja — Full Stack Developer</h1>
+          <p>I build web apps and ML-powered tools. Currently working as a Full Stack Java Development Intern. I enjoy turning ideas into clean, maintainable code and polished user experiences.</p>
+
+          <div class="cta">
+            <a class="btn" href="/PoojaPatil.pdf" download>Download Resume</a>
+            <a class="ghost" href="#projects">See Projects</a>
+          </div>
+
+          <div style="margin-top:18px">
+            <h3 style="margin:0 0 6px">Key skills</h3>
+            <div class="skills">
+              <span class="pill">Java</span>
+              <span class="pill">SQL / MySQL</span>
+              <span class="pill">HTML</span>
+              <span class="pill">CSS</span>
+              <span class="pill">JavaScript</span>
+              <span class="pill">Python (ML)</span>
+              <span class="pill">Django</span>
+              <span class="pill">LSTM</span>
+              <span class="pill">REST APIs</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card profile-card">
+          <div class="avatar">Pooja Patil — Full Stack Developer</div>
+          <div class="meta">
+            <a href="mailto:poojaspatil152003@gmail.com">poojaspatil152003@gmail.com</a>
+            <a href="tel:+917090032501">+91‑70900‑32501</a>
+            <a href="https://www.linkedin.com/in/poojasp15/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/Poojasp15" target="_blank" rel="noopener">GitHub</a>
+          </div>
+
+          <div style="margin-top:10px;color:var(--muted);font-size:14px">Currently: Full Stack Java Dev Intern — Dhee Coding Lab</div>
+        </aside>
+      </section>
+
+      <section id="about" class="card">
+        <h2>About Me</h2>
+        <p style="color:var(--muted)">I’m a Computer Science engineering student (BE) with hands-on experience across full-stack development and machine learning. I build RESTful APIs, responsive frontend interfaces, and ML models — with an emphasis on clean code and practical solutions.</p>
+
+        <div class="grid-3" style="margin-top:16px">
+          <div class="card">
+            <h3>Education</h3>
+            <p style="margin:6px 0;color:var(--muted)">B.E. Computer Science — BLDEA’s V P Dr PG Halakatti College of Engineering and Technology (June 2025). CGPA: 8.17/10</p>
+          </div>
+          <div class="card">
+            <h3>Certifications</h3>
+            <p style="margin:6px 0;color:var(--muted)">Full Stack Java with Web Development — LearnHub (Oct–Nov 2023)</p>
+          </div>
+          <div class="card">
+            <h3>Extra-curricular</h3>
+            <p style="margin:6px 0;color:var(--muted)">IEEE pre-conference presentation, Tech Mania 2024 mini-project exhibition.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Selected Projects</h2>
+        <div class="projects">
+          <article class="project">
+            <h3>Kannada Next Word Prediction</h3>
+            <p>Built an LSTM-based Kannada word prediction model with a responsive web UI; trained on 50,000+ Kannada sentences to assist typing and suggestion.</p>
+            <div class="tech">
+              <span class="pill">LSTM</span>
+              <span class="pill">Python</span>
+              <span class="pill">HTML/CSS</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <h3>Travel & Tourism Management System</h3>
+            <p>Developed a booking system with tour browsing, authentication, booking flows, and Google Maps integration using Django and MySQL.</p>
+            <div class="tech">
+              <span class="pill">Django</span>
+              <span class="pill">MySQL</span>
+              <span class="pill">JavaScript</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <h3>Quiz Application</h3>
+            <p>Interactive Java-based quiz platform with randomized questions, user login and score tracking.</p>
+            <div class="tech">
+              <span class="pill">Java</span>
+              <span class="pill">OOP</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <h3>More work & contributions</h3>
+            <p>See my GitHub for additional code samples, mini-projects, and contributions.</p>
+            <div class="tech">
+              <a class="pill" href="https://github.com/Poojasp15" target="_blank" rel="noopener">Open GitHub →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="experience" class="card">
+        <h2>Internship</h2>
+        <h3>Dhee Coding Lab — Full Stack Java Development Intern</h3>
+        <p style="color:var(--muted)">June 2025 – Present. Working on backend APIs using Java and MySQL, building responsive frontends with HTML/CSS/JavaScript, and collaborating via Git in Agile sprints.</p>
+      </section>
+
+      <section id="education" class="card">
+        <h2>Education</h2>
+        <p style="color:var(--muted)">B.E. in Computer Science & Engineering — BLDEA’s V P Dr PG Halakatti College of Engineering and Technology (Graduated June 2025). Pre-university (Science) — K.L.E Independent P U Science College (2021).</p>
+      </section>
+
+      <section id="contact" class="card">
+        <h2>Contact</h2>
+        <p style="color:var(--muted)">I’m open to internships and entry-level roles. Reach out via email or LinkedIn — or use the quick contact links below.</p>
+        <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+          <a class="btn" href="mailto:poojaspatil152003@gmail.com">Email me</a>
+          <a class="ghost" href="https://www.linkedin.com/in/poojasp15/" target="_blank">LinkedIn</a>
+          <a class="ghost" href="https://github.com/Poojasp15" target="_blank">GitHub</a>
+        </div>
+      </section>
+
+      <footer>
+        <div>© "Pooja Patil" — Full Stack Developer</div>
+        <div style="display:flex;gap:12px">
+          <a class="ghost" href="#">Privacy</a>
+          <a class="ghost" href="#">Terms</a>
+        </div>
+      </footer>
+    </main>
+
+  </div>
+
+  <script>
+    // Smooth scroll for in-page links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      })
+    });
+
+    // small entrance animation
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.querySelectorAll('.card, .project').forEach((el,i)=>{
+        el.style.opacity = 0;
+        el.style.transform = 'translateY(12px)';
+        setTimeout(()=>{ el.style.transition='opacity .5s ease, transform .5s ease'; el.style.opacity=1; el.style.transform='translateY(0)'; }, 80*i);
+      });
+    });
+  </script>
+</body>
+</html>
